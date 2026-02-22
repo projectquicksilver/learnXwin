@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillForge — AI Vocabulary & Prompt Mastery</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b12;
+    --bg2: #0e1320;
+    --bg3: #141928;
+    --card: #111827;
+    --card2: #1a2235;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #6366f1;
+    --accent2: #818cf8;
+    --gold: #f59e0b;
+    --gold2: #fbbf24;
+    --green: #10b981;
+    --red: #ef4444;
+    --pink: #ec4899;
+    --cyan: #06b6d4;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --glow: rgba(99,102,241,0.15);
+    --gold-glow: rgba(245,158,11,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* AMBIENT GLOW ORBS */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .orb1 { width: 400px; height: 400px; background: rgba(99,102,241,0.08); top: -100px; left: -100px; }
+  .orb2 { width: 300px; height: 300px; background: rgba(245,158,11,0.06); bottom: 20%; right: -50px; animation-delay: -4s; }
+  .orb3 { width: 250px; height: 250px; background: rgba(6,182,212,0.05); top: 50%; left: 40%; animation-delay: -2s; }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -20px); }
+  }
+
+  /* LAYOUT */
+  .app { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    padding: 0 24px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .logo-mark {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    background: linear-gradient(135deg, #6366f1, #818cf8, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .nav-section {
+    padding: 0 12px;
+    margin-bottom: 8px;
+  }
+
+  .nav-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 0 12px;
+    margin-bottom: 6px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text2);
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+  }
+
+  .nav-item:hover { background: var(--card); color: var(--text); }
+
+  .nav-item.active {
+    background: var(--glow);
+    color: var(--accent2);
+    border: 1px solid rgba(99,102,241,0.2);
+  }
+
+  .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+
+  .nav-badge {
+    margin-left: auto;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+  }
+
+  .nav-badge.gold { background: var(--gold); }
+  .nav-badge.green { background: var(--green); }
+
+  /* XP BAR IN SIDEBAR */
+  .xp-widget {
+    margin: auto 0 0;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .xp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .xp-label { font-size: 12px; color: var(--text2); font-weight: 500; }
+  .xp-value { font-size: 12px; color: var(--gold); font-family: 'DM Mono', monospace; font-weight: 500; }
+
+  .xp-bar { height: 6px; background: var(--bg3); border-radius: 10px; overflow: hidden; }
+  .xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold2));
+    border-radius: 10px;
+    width: 34%;
+    transition: width 1s ease;
+    position: relative;
+  }
+  .xp-fill::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 10px;
+    background: rgba(255,255,255,0.5);
+    filter: blur(3px);
+  }
+
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold-glow);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    margin-top: 8px;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    margin-left: 260px;
+    flex: 1;
+    padding: 32px;
+    min-height: 100vh;
+  }
+
+  /* PAGES */
+  .page { display: none; animation: fadeUp 0.4s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PAGE HEADER */
+  .page-header { margin-bottom: 32px; }
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .page-title span {
+    background: linear-gradient(135deg, var(--accent2), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .page-sub { color: var(--text2); margin-top: 6px; font-size: 15px; font-weight: 300; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--border2); transform: translateY(-1px); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .card-sub { font-size: 13px; color: var(--text2); font-weight: 300; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+
+  /* STAT CARDS */
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .stat-card.purple::before { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .stat-card.gold::before { background: linear-gradient(90deg, var(--gold), var(--gold2)); }
+  .stat-card.green::before { background: linear-gradient(90deg, var(--green), #34d399); }
+  .stat-card.cyan::before { background: linear-gradient(90deg, var(--cyan), #67e8f9); }
+
+  .stat-icon { font-size: 28px; margin-bottom: 12px; }
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .stat-label { font-size: 12px; color: var(--text2); margin-top: 2px; font-weight: 400; }
+
+  /* PHASE CARDS */
+  .phase-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .phase-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(99,102,241,0.05));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .phase-card:hover { border-color: rgba(99,102,241,0.3); transform: translateY(-3px); }
+  .phase-card:hover::after { opacity: 1; }
+  .phase-card.locked { opacity: 0.5; cursor: not-allowed; }
+  .phase-card.completed { border-color: rgba(16,185,129,0.3); }
+
+  .phase-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .phase-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .phase-desc { font-size: 13px; color: var(--text2); line-height: 1.5; font-weight: 300; }
+
+  .phase-progress {
+    margin-top: 16px;
+    height: 4px;
+    background: var(--bg3);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .phase-progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease;
+  }
+
+  .phase-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  .phase-lessons { font-size: 12px; color: var(--text3); font-family: 'DM Mono', monospace; }
+  .phase-status {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+  .phase-status.active { background: var(--glow); color: var(--accent2); border: 1px solid rgba(99,102,241,0.2); }
+  .phase-status.done { background: rgba(16,185,129,0.1); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
+  .phase-status.locked { background: var(--bg3); color: var(--text3); border: 1px solid var(--border); }
+
+  /* DAILY CHALLENGE */
+  .challenge-card {
+    background: linear-gradient(135deg, #1a1230, #0e1320);
+    border: 1px solid rgba(99,102,241,0.25);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .challenge-card::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(99,102,241,0.15), transparent 70%);
+    pointer-events: none;
+  }
+
+  .challenge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--glow);
+    border: 1px solid rgba(99,102,241,0.2);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: var(--accent2);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 12px;
+  }
+
+  .challenge-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .challenge-desc { font-size: 14px; color: var(--text2); line-height: 1.6; font-weight: 300; max-width: 500px; }
+
+  .challenge-actions { display: flex; gap: 12px; margin-top: 20px; align-items: center; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(99,102,241,0.3); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text2);
+    border: 1px solid var(--border2);
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent2); }
+
+  .xp-reward {
+    font-size: 13px;
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* VOCABULARY LIBRARY */
+  .vocab-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .filter-chip {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    font-weight: 500;
+  }
+  .filter-chip:hover { border-color: var(--accent); color: var(--accent2); }
+  .filter-chip.active { background: var(--glow); border-color: rgba(99,102,241,0.3); color: var(--accent2); }
+
+  .vocab-search {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+    margin-bottom: 20px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .vocab-search:focus { border-color: var(--accent); }
+  .vocab-search::placeholder { color: var(--text3); }
+
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+  .vocab-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .vocab-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .vocab-card.expanded { border-color: rgba(99,102,241,0.3); }
+
+  .vocab-category {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .cat-design { color: var(--pink); }
+  .cat-layout { color: var(--cyan); }
+  .cat-animation { color: var(--green); }
+  .cat-tech { color: var(--gold); }
+  .cat-saas { color: var(--accent2); }
+
+  .vocab-term {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .vocab-def { font-size: 13px; color: var(--text2); line-height: 1.5; font-weight: 300; }
+
+  .vocab-example {
+    margin-top: 12px;
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent2);
+    line-height: 1.5;
+    display: none;
+    border-left: 2px solid var(--accent);
+  }
+  .vocab-card.expanded .vocab-example { display: block; }
+
+  .vocab-visual {
+    margin-top: 12px;
+    height: 60px;
+    border-radius: 8px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--text3);
+  }
+  .vocab-card.expanded .vocab-visual { display: flex; }
+
+  .vocab-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .vocab-btn {
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .vocab-btn:hover { border-color: var(--accent); color: var(--accent2); }
+  .vocab-btn.saved { background: var(--gold-glow); border-color: rgba(245,158,11,0.3); color: var(--gold); }
+
+  /* PROMPT BUILDER */
+  .prompt-builder {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+
+  .prompt-section { margin-bottom: 24px; }
+  .prompt-section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-num {
+    width: 22px; height: 22px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: white;
+    font-weight: 600;
+  }
+
+  .prompt-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .prompt-input:focus { border-color: var(--accent); }
+  .prompt-input::placeholder { color: var(--text3); }
+
+  .tag-selector { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text2);
+    font-weight: 500;
+  }
+  .tag:hover { border-color: var(--border2); color: var(--text); }
+  .tag.selected { background: var(--glow); border-color: rgba(99,102,241,0.3); color: var(--accent2); }
+
+  .prompt-output {
+    background: var(--bg);
+    border: 1px solid rgba(99,102,241,0.2);
+    border-radius: 14px;
+    padding: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text2);
+    white-space: pre-wrap;
+    min-height: 200px;
+    position: relative;
+  }
+
+  .prompt-output .highlight { color: var(--accent2); }
+  .prompt-output .value { color: var(--gold); }
+
+  .copy-btn {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent2); }
+
+  /* LESSON VIEW */
+  .lesson-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .lesson-card:hover { border-color: var(--border2); transform: translateX(4px); }
+  .lesson-card.active-lesson { border-color: rgba(99,102,241,0.3); background: var(--card2); }
+  .lesson-card.done-lesson { border-color: rgba(16,185,129,0.2); }
+
+  .lesson-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .lesson-icon.purple { background: var(--glow); border: 1px solid rgba(99,102,241,0.2); }
+  .lesson-icon.gold { background: var(--gold-glow); border: 1px solid rgba(245,158,11,0.2); }
+  .lesson-icon.green { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); }
+
+  .lesson-info { flex: 1; }
+  .lesson-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+  .lesson-meta { font-size: 12px; color: var(--text3); font-family: 'DM Mono', monospace; }
+
+  .lesson-xp { font-size: 12px; color: var(--gold); font-family: 'DM Mono', monospace; }
+
+  /* DESIGN SAMPLES */
+  .sample-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .sample-card {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .sample-card:hover { transform: scale(1.03); border-color: var(--border2); }
+
+  .sample-preview {
+    height: 130px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* GLASSMORPHISM SAMPLE */
+  .sample-glass {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+  }
+  .glass-element {
+    width: 120px; height: 60px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: white;
+    font-weight: 600;
+  }
+
+  /* NEUMORPHISM SAMPLE */
+  .sample-neu {
+    background: #e0e5ec;
+  }
+  .neu-element {
+    width: 80px; height: 40px;
+    background: #e0e5ec;
+    border-radius: 10px;
+    box-shadow: 6px 6px 10px #b8bec7, -6px -6px 10px #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+  }
+
+  /* DARK MODE SAMPLE */
+  .sample-dark { background: #0a0a0a; }
+  .dark-element {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 10px 20px;
+    color: #e0e0e0;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* BRUTALIST SAMPLE */
+  .sample-brutalist { background: #fff; }
+  .brutalist-element {
+    border: 3px solid #000;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 900;
+    color: #000;
+    letter-spacing: -0.5px;
+    box-shadow: 4px 4px 0 #000;
+  }
+
+  /* MATERIAL SAMPLE */
+  .sample-material { background: #1976D2; }
+  .material-element {
+    background: white;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1976D2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* FUTURISTIC SAMPLE */
+  .sample-futuristic {
+    background: #000;
+    position: relative;
+    overflow: hidden;
+  }
+  .sample-futuristic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(0,255,255,0.1), transparent 70%);
+  }
+  .futuristic-element {
+    border: 1px solid cyan;
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: cyan;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    box-shadow: 0 0 15px rgba(0,255,255,0.3);
+  }
+
+  .sample-label {
+    padding: 12px;
+    background: var(--card);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .sample-sublabel { font-size: 11px; color: var(--text3); font-weight: 400; font-family: 'DM Sans', sans-serif; margin-top: 2px; }
+
+  /* FONT SAMPLES */
+  .font-sample {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .font-sample:hover { border-color: var(--border2); }
+  .font-display { font-size: 28px; margin-bottom: 8px; line-height: 1; }
+  .font-body-sample { font-size: 13px; color: var(--text2); line-height: 1.5; }
+  .font-name { font-size: 11px; color: var(--text3); margin-top: 8px; font-family: 'DM Mono', monospace; letter-spacing: 1px; }
+
+  /* ANIMATION SAMPLES */
+  .anim-sample {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .anim-box {
+    width: 60px; height: 60px;
+    border-radius: 12px;
+    background: var(--accent);
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+  }
+  .anim-sample:hover .anim-fade { opacity: 0.3; }
+  .anim-sample:hover .anim-scale { transform: scale(1.2); }
+  .anim-sample:hover .anim-rotate { transform: rotate(45deg); }
+  .anim-sample:hover .anim-slide { transform: translateY(-10px); }
+  .anim-sample:hover .anim-glow { box-shadow: 0 0 25px rgba(99,102,241,0.6); }
+  .anim-sample:hover .anim-bounce { animation: bounceIt 0.4s ease; }
+
+  @keyframes bounceIt {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .anim-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .anim-desc { font-size: 11px; color: var(--text3); }
+
+  /* PROGRESS PAGE */
+  .streak-card {
+    background: linear-gradient(135deg, #1a120f, #0e1320);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 20px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .streak-fire { font-size: 56px; filter: drop-shadow(0 0 20px rgba(245,158,11,0.4)); }
+  .streak-days {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .streak-label { font-size: 14px; color: var(--text2); }
+
+  .heatmap {
+    display: grid;
+    grid-template-columns: repeat(30, 1fr);
+    gap: 4px;
+    margin-top: 20px;
+  }
+  .heat-cell {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: var(--bg3);
+    transition: all 0.2s;
+  }
+  .heat-cell.l1 { background: rgba(99,102,241,0.2); }
+  .heat-cell.l2 { background: rgba(99,102,241,0.4); }
+  .heat-cell.l3 { background: rgba(99,102,241,0.7); }
+  .heat-cell.l4 { background: var(--accent); }
+
+  .achievement-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+  .achievement {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .achievement:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .achievement.locked-ach { opacity: 0.4; }
+  .ach-icon { font-size: 32px; margin-bottom: 8px; }
+  .ach-name { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .ach-desc { font-size: 11px; color: var(--text3); }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--card2);
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 14px;
+    color: var(--green);
+    z-index: 1000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s;
+    font-weight: 500;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* LESSON MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 24px;
+    padding: 36px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+  .modal-title { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; }
+  .modal-close { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; color: var(--text2); cursor: pointer; font-size: 18px; transition: all 0.2s; }
+  .modal-close:hover { border-color: var(--red); color: var(--red); }
+
+  .modal-body { font-size: 14px; color: var(--text2); line-height: 1.7; font-weight: 300; }
+  .modal-body h3 { font-family: 'Syne', sans-serif; color: var(--text); font-size: 16px; margin: 20px 0 8px; font-weight: 700; }
+  .modal-body .code-block {
+    background: var(--bg);
+    border: 1px solid rgba(99,102,241,0.2);
+    border-radius: 10px;
+    padding: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent2);
+    line-height: 1.6;
+    margin: 12px 0;
+  }
+  .modal-body .bad { color: var(--red); }
+  .modal-body .good { color: var(--green); }
+
+  .modal-footer { display: flex; gap: 12px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .sidebar { width: 60px; }
+    .sidebar .logo-mark, .sidebar .logo-sub, .nav-item span, .nav-label, .nav-badge, .xp-widget { display: none; }
+    .main { margin-left: 60px; padding: 20px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* API SECTION */
+  .api-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .api-input:focus { border-color: var(--accent); }
+
+  .ai-response {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text2);
+    min-height: 100px;
+    font-family: 'DM Sans', sans-serif;
+    white-space: pre-wrap;
+  }
+
+  .loading-dots span {
+    display: inline-block;
+    animation: loadDot 1.4s infinite;
+    font-size: 20px;
+  }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes loadDot {
+    0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+    40% { opacity: 1; transform: scale(1); }
+  }
+
+  .tab-row { display: flex; gap: 4px; margin-bottom: 20px; background: var(--bg); border-radius: 12px; padding: 4px; }
+  .tab-btn { flex: 1; padding: 8px; border-radius: 8px; border: none; background: transparent; color: var(--text2); font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all 0.2s; }
+  .tab-btn.active { background: var(--card2); color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">SkillForge</div>
+      <div class="logo-sub">AI Mastery System</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Learn</div>
+      <div class="nav-item active" onclick="showPage('dashboard')">
+        <span class="icon">🏠</span>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav-item" onclick="showPage('lessons')">
+        <span class="icon">📚</span>
+        <span>Lessons</span>
+        <span class="nav-badge">5</span>
+      </div>
+      <div class="nav-item" onclick="showPage('vocabulary')">
+        <span class="icon">📖</span>
+        <span>Vocabulary Library</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Practice</div>
+      <div class="nav-item" onclick="showPage('prompt-builder')">
+        <span class="icon">⚡</span>
+        <span>Prompt Builder</span>
+      </div>
+      <div class="nav-item" onclick="showPage('design-samples')">
+        <span class="icon">🎨</span>
+        <span>Design Samples</span>
+        <span class="nav-badge gold">New</span>
+      </div>
+      <div class="nav-item" onclick="showPage('ai-coach')">
+        <span class="icon">🤖</span>
+        <span>AI Coach</span>
+        <span class="nav-badge green">Live</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">You</div>
+      <div class="nav-item" onclick="showPage('progress')">
+        <span class="icon">📊</span>
+        <span>My Progress</span>
+      </div>
+    </div>
+
+    <div class="xp-widget">
+      <div class="xp-header">
+        <span class="xp-label">Ankush's XP</span>
+        <span class="xp-value">340 / 1000</span>
+      </div>
+      <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+      <div class="level-badge">⭐ Level 2 — Learner</div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- DASHBOARD PAGE -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-title">Welcome back, <span>Ankush</span> 👋</div>
+        <div class="page-sub">You're on a 3-day streak. Keep going — consistency builds mastery.</div>
+      </div>
+
+      <!-- DAILY CHALLENGE -->
+      <div class="challenge-card">
+        <div class="challenge-tag">🔥 Daily Challenge • Day 3</div>
+        <div class="challenge-title">Rewrite a vague prompt into a structured one</div>
+        <div class="challenge-desc">Take this bad prompt: <em>"Build me a website for my startup"</em> — and rewrite it using everything you've learned about design vocabulary, layout words, and tech stack description.</div>
+        <div class="challenge-actions">
+          <button class="btn-primary" onclick="showPage('prompt-builder')">Start Challenge ⚡</button>
+          <button class="btn-secondary" onclick="showPage('vocabulary')">Browse Vocab First</button>
+          <span class="xp-reward">+50 XP reward</span>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="grid-4" style="margin-bottom: 24px;">
+        <div class="stat-card purple">
+          <div class="stat-icon">📚</div>
+          <div class="stat-value">8</div>
+          <div class="stat-label">Lessons Completed</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value">3</div>
+          <div class="stat-label">Day Streak</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-value">12</div>
+          <div class="stat-label">Prompts Built</div>
+        </div>
+        <div class="stat-card cyan">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value">340</div>
+          <div class="stat-label">Total XP Earned</div>
+        </div>
+      </div>
+
+      <!-- PHASES -->
+      <div class="section-title">Your Learning Roadmap</div>
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="phase-card completed" onclick="showPage('lessons')">
+          <div class="phase-num">PHASE 01</div>
+          <div class="phase-name">🎨 Design Vocabulary</div>
+          <div class="phase-desc">Learn to describe look & feel, styles, and visual direction in words AI understands perfectly.</div>
+          <div class="phase-progress"><div class="phase-progress-fill" style="width:80%; background: linear-gradient(90deg, #10b981, #34d399);"></div></div>
+          <div class="phase-meta">
+            <span class="phase-lessons">4/5 lessons</span>
+            <span class="phase-status active">In Progress</span>
+          </div>
+        </div>
+
+        <div class="phase-card" onclick="showPage('lessons')">
+          <div class="phase-num">PHASE 02</div>
+          <div class="phase-name">📐 Layout & Animation</div>
+          <div class="phase-desc">Master layout vocabulary, grid systems, spacing language, and animation terminology.</div>
+          <div class="phase-progress"><div class="phase-progress-fill" style="width:20%; background: linear-gradient(90deg, #6366f1, #818cf8);"></div></div>
+          <div class="phase-meta">
+            <span class="phase-lessons">1/5 lessons</span>
+            <span class="phase-status active">Active</span>
+          </div>
+        </div>
+
+        <div class="phase-card locked" onclick="showToast('Complete Phase 2 to unlock!')">
+          <div class="phase-num">PHASE 03</div>
+          <div class="phase-name">🏗️ Tech Stack Vocabulary</div>
+          <div class="phase-desc">Learn to describe frontend, backend, databases, deployment and suggest the right stack to AI.</div>
+          <div class="phase-progress"><div class="phase-progress-fill" style="width:0%; background: var(--accent);"></div></div>
+          <div class="phase-meta">
+            <span class="phase-lessons">0/5 lessons</span>
+            <span class="phase-status locked">🔒 Locked</span>
+          </div>
+        </div>
+
+        <div class="phase-card locked" onclick="showToast('Complete Phase 3 to unlock!')">
+          <div class="phase-num">PHASE 04</div>
+          <div class="phase-name">🧩 SaaS & System Thinking</div>
+          <div class="phase-desc">Architecture vocabulary, SaaS patterns, auth systems, dashboards, and production thinking.</div>
+          <div class="phase-progress"><div class="phase-progress-fill" style="width:0%; background: var(--gold);"></div></div>
+          <div class="phase-meta">
+            <span class="phase-lessons">0/5 lessons</span>
+            <span class="phase-status locked">🔒 Locked</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT ACTIVITY -->
+      <div class="section-title">Recent Activity</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="lesson-card done-lesson">
+          <div class="lesson-icon green">✅</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Glassmorphism & Visual Styles</div>
+            <div class="lesson-meta">Phase 1 • Completed yesterday</div>
+          </div>
+          <div class="lesson-xp">+30 XP</div>
+        </div>
+        <div class="lesson-card done-lesson">
+          <div class="lesson-icon green">✅</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Typography Vocabulary</div>
+            <div class="lesson-meta">Phase 1 • Completed 2 days ago</div>
+          </div>
+          <div class="lesson-xp">+25 XP</div>
+        </div>
+        <div class="lesson-card active-lesson">
+          <div class="lesson-icon purple">▶️</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Layout & Grid Language</div>
+            <div class="lesson-meta">Phase 2 • In progress</div>
+          </div>
+          <div class="lesson-xp">+35 XP</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSONS PAGE -->
+    <div class="page" id="page-lessons">
+      <div class="page-header">
+        <div class="page-title">📚 <span>Lessons</span></div>
+        <div class="page-sub">Master each skill step by step. Complete lessons to unlock the next phase.</div>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchLessonTab(this, 'phase1-lessons')">Phase 1: Design</button>
+        <button class="tab-btn" onclick="switchLessonTab(this, 'phase2-lessons')">Phase 2: Layout</button>
+        <button class="tab-btn" onclick="switchLessonTab(this, 'phase3-lessons')">Phase 3: Tech 🔒</button>
+        <button class="tab-btn" onclick="switchLessonTab(this, 'phase4-lessons')">Phase 4: SaaS 🔒</button>
+      </div>
+
+      <div id="phase1-lessons">
+        <div class="lesson-card done-lesson" onclick="openLesson('visual-styles')">
+          <div class="lesson-icon green">✅</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Lesson 1: Visual Style Names</div>
+            <div class="lesson-meta">Glassmorphism · Neumorphism · Brutalist · Material Design</div>
+          </div>
+          <div class="lesson-xp">+30 XP · Done</div>
+        </div>
+        <div class="lesson-card done-lesson" onclick="openLesson('typography')">
+          <div class="lesson-icon green">✅</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Lesson 2: Typography Vocabulary</div>
+            <div class="lesson-meta">Sans-serif · Display fonts · Hierarchy · Letter spacing</div>
+          </div>
+          <div class="lesson-xp">+25 XP · Done</div>
+        </div>
+        <div class="lesson-card done-lesson" onclick="openLesson('color-theory')">
+          <div class="lesson-icon green">✅</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Lesson 3: Color & Mood Language</div>
+            <div class="lesson-meta">Color palettes · Gradients · Dark mode · Accent colors</div>
+          </div>
+          <div class="lesson-xp">+30 XP · Done</div>
+        </div>
+        <div class="lesson-card done-lesson" onclick="openLesson('shadows-depth')">
+          <div class="lesson-icon green">✅</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Lesson 4: Shadows, Depth & Elevation</div>
+            <div class="lesson-meta">Soft shadows · Drop shadow · Elevation · Z-layers</div>
+          </div>
+          <div class="lesson-xp">+25 XP · Done</div>
+        </div>
+        <div class="lesson-card active-lesson" onclick="openLesson('look-and-feel')">
+          <div class="lesson-icon purple">▶️</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Lesson 5: Describing "Look & Feel" to AI</div>
+            <div class="lesson-meta">Combine everything · Write your first design brief</div>
+          </div>
+          <div class="lesson-xp">+40 XP · Up Next</div>
+        </div>
+      </div>
+
+      <div id="phase2-lessons" style="display:none;">
+        <div class="lesson-card active-lesson" onclick="openLesson('grid-layout')">
+          <div class="lesson-icon purple">▶️</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Lesson 1: Grid & Layout Vocabulary</div>
+            <div class="lesson-meta">12-column grid · Hero section · Card layout · Sidebar nav</div>
+          </div>
+          <div class="lesson-xp">+35 XP</div>
+        </div>
+        <div class="lesson-card" onclick="showToast('Complete Lesson 1 first!')">
+          <div class="lesson-icon gold">🔒</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Lesson 2: Spacing & Rhythm</div>
+            <div class="lesson-meta">Padding · Margins · White space · Visual rhythm</div>
+          </div>
+          <div class="lesson-xp">+30 XP</div>
+        </div>
+        <div class="lesson-card" onclick="showToast('Complete previous lessons first!')">
+          <div class="lesson-icon gold">🔒</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Lesson 3: Animation Vocabulary</div>
+            <div class="lesson-meta">Micro-interactions · Transitions · Ease · Keyframes</div>
+          </div>
+          <div class="lesson-xp">+35 XP</div>
+        </div>
+        <div class="lesson-card" onclick="showToast('Complete previous lessons first!')">
+          <div class="lesson-icon gold">🔒</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Lesson 4: Responsive Design Language</div>
+            <div class="lesson-meta">Breakpoints · Mobile-first · Fluid layouts</div>
+          </div>
+          <div class="lesson-xp">+30 XP</div>
+        </div>
+        <div class="lesson-card" onclick="showToast('Complete previous lessons first!')">
+          <div class="lesson-icon gold">🔒</div>
+          <div class="lesson-info">
+            <div class="lesson-title">Lesson 5: UI Component Naming</div>
+            <div class="lesson-meta">Navbar · Drawer · Modal · Toast · CTA · Hero</div>
+          </div>
+          <div class="lesson-xp">+40 XP</div>
+        </div>
+      </div>
+
+      <div id="phase3-lessons" style="display:none;">
+        <div style="text-align:center; padding: 60px 0; color: var(--text3);">
+          <div style="font-size:48px; margin-bottom:12px;">🔒</div>
+          <div style="font-family:'Syne',sans-serif; font-size:20px; font-weight:700; color:var(--text2); margin-bottom:8px;">Phase 3 is Locked</div>
+          <div style="font-size:14px;">Complete all Phase 2 lessons to unlock Tech Stack vocabulary</div>
+        </div>
+      </div>
+
+      <div id="phase4-lessons" style="display:none;">
+        <div style="text-align:center; padding: 60px 0; color: var(--text3);">
+          <div style="font-size:48px; margin-bottom:12px;">🔒</div>
+          <div style="font-family:'Syne',sans-serif; font-size:20px; font-weight:700; color:var(--text2); margin-bottom:8px;">Phase 4 is Locked</div>
+          <div style="font-size:14px;">Complete all Phase 3 lessons to unlock SaaS & System vocabulary</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOCABULARY LIBRARY PAGE -->
+    <div class="page" id="page-vocabulary">
+      <div class="page-header">
+        <div class="page-title">📖 Vocabulary <span>Library</span></div>
+        <div class="page-sub">Your searchable dictionary of AI-ready design, layout, and tech terms.</div>
+      </div>
+
+      <input type="text" class="vocab-search" placeholder="🔍  Search terms... e.g. glassmorphism, hero section, micro-interaction" oninput="filterVocab(this.value)">
+
+      <div class="vocab-filters">
+        <div class="filter-chip active" onclick="setFilter('all', this)">All Terms</div>
+        <div class="filter-chip" onclick="setFilter('design', this)">🎨 Design Styles</div>
+        <div class="filter-chip" onclick="setFilter('layout', this)">📐 Layout</div>
+        <div class="filter-chip" onclick="setFilter('animation', this)">✨ Animation</div>
+        <div class="filter-chip" onclick="setFilter('tech', this)">🏗️ Tech Stack</div>
+        <div class="filter-chip" onclick="setFilter('saas', this)">🧩 SaaS</div>
+      </div>
+
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </div>
+
+    <!-- PROMPT BUILDER PAGE -->
+    <div class="page" id="page-prompt-builder">
+      <div class="page-header">
+        <div class="page-title">⚡ Prompt <span>Builder</span></div>
+        <div class="page-sub">Fill in the sections below and watch your perfect AI prompt get generated in real time.</div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="prompt-builder">
+            <div class="prompt-section">
+              <div class="prompt-section-label"><span class="section-num">1</span> What are you building?</div>
+              <textarea class="prompt-input" rows="2" id="pb-goal" placeholder="e.g. A SaaS dashboard for freelancers to track their projects and invoices" oninput="buildPrompt()"></textarea>
+            </div>
+
+            <div class="prompt-section">
+              <div class="prompt-section-label"><span class="section-num">2</span> Who will use it?</div>
+              <textarea class="prompt-input" rows="1" id="pb-audience" placeholder="e.g. Freelance designers, 25-40 years old, tech-savvy" oninput="buildPrompt()"></textarea>
+            </div>
+
+            <div class="prompt-section">
+              <div class="prompt-section-label"><span class="section-num">3</span> Visual Style</div>
+              <div class="tag-selector" id="pb-styles">
+                <div class="tag" onclick="toggleTag(this)">Minimalistic</div>
+                <div class="tag" onclick="toggleTag(this)">Glassmorphism</div>
+                <div class="tag" onclick="toggleTag(this)">Dark Mode</div>
+                <div class="tag" onclick="toggleTag(this)">Modern SaaS</div>
+                <div class="tag" onclick="toggleTag(this)">Futuristic</div>
+                <div class="tag" onclick="toggleTag(this)">Neumorphism</div>
+                <div class="tag" onclick="toggleTag(this)">Brutalist</div>
+                <div class="tag" onclick="toggleTag(this)">Playful</div>
+                <div class="tag" onclick="toggleTag(this)">Corporate</div>
+                <div class="tag" onclick="toggleTag(this)">Material Design</div>
+              </div>
+            </div>
+
+            <div class="prompt-section">
+              <div class="prompt-section-label"><span class="section-num">4</span> Layout Type</div>
+              <div class="tag-selector" id="pb-layout">
+                <div class="tag" onclick="toggleTag(this)">12-column grid</div>
+                <div class="tag" onclick="toggleTag(this)">Card-based layout</div>
+                <div class="tag" onclick="toggleTag(this)">Sidebar navigation</div>
+                <div class="tag" onclick="toggleTag(this)">Top navbar</div>
+                <div class="tag" onclick="toggleTag(this)">Full-width hero</div>
+                <div class="tag" onclick="toggleTag(this)">Two-column layout</div>
+                <div class="tag" onclick="toggleTag(this)">Mobile-first</div>
+                <div class="tag" onclick="toggleTag(this)">Responsive grid</div>
+              </div>
+            </div>
+
+            <div class="prompt-section">
+              <div class="prompt-section-label"><span class="section-num">5</span> Animations & Interactions</div>
+              <div class="tag-selector">
+                <div class="tag" onclick="toggleTag(this)">Smooth transitions</div>
+                <div class="tag" onclick="toggleTag(this)">Hover effects</div>
+                <div class="tag" onclick="toggleTag(this)">Micro-interactions</div>
+                <div class="tag" onclick="toggleTag(this)">Fade-in animation</div>
+                <div class="tag" onclick="toggleTag(this)">Skeleton loading</div>
+                <div class="tag" onclick="toggleTag(this)">Parallax scrolling</div>
+                <div class="tag" onclick="toggleTag(this)">Page transitions</div>
+              </div>
+            </div>
+
+            <div class="prompt-section">
+              <div class="prompt-section-label"><span class="section-num">6</span> Key Features</div>
+              <div class="tag-selector">
+                <div class="tag" onclick="toggleTag(this)">Authentication</div>
+                <div class="tag" onclick="toggleTag(this)">Dashboard</div>
+                <div class="tag" onclick="toggleTag(this)">Admin panel</div>
+                <div class="tag" onclick="toggleTag(this)">Analytics charts</div>
+                <div class="tag" onclick="toggleTag(this)">Payment integration</div>
+                <div class="tag" onclick="toggleTag(this)">Role-based access</div>
+                <div class="tag" onclick="toggleTag(this)">API integration</div>
+                <div class="tag" onclick="toggleTag(this)">Search & filter</div>
+                <div class="tag" onclick="toggleTag(this)">Notifications</div>
+                <div class="tag" onclick="toggleTag(this)">Dark/light mode</div>
+              </div>
+            </div>
+
+            <div class="prompt-section">
+              <div class="prompt-section-label"><span class="section-num">7</span> Quality Level</div>
+              <div class="tag-selector" id="pb-quality">
+                <div class="tag selected" onclick="toggleTag(this)">Production-ready</div>
+                <div class="tag" onclick="toggleTag(this)">Enterprise-grade UI</div>
+                <div class="tag" onclick="toggleTag(this)">Pixel-perfect</div>
+                <div class="tag" onclick="toggleTag(this)">Scalable architecture</div>
+                <div class="tag" onclick="toggleTag(this)">Accessibility compliant</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">Your Generated Prompt</div>
+          <div class="prompt-output" id="promptOutput">
+            <button class="copy-btn" onclick="copyPrompt()">📋 Copy</button>
+            <span id="promptText" style="color:var(--text3); font-size:12px;">Fill in the sections on the left to generate your structured AI prompt...</span>
+          </div>
+          <div style="margin-top: 12px; display:flex; gap:10px;">
+            <button class="btn-primary" onclick="copyPrompt()">📋 Copy Prompt</button>
+            <button class="btn-secondary" onclick="clearBuilder()">🔄 Reset</button>
+          </div>
+          <div style="margin-top:20px;">
+            <div class="section-title">Quick Score</div>
+            <div class="card">
+              <div id="promptScore" style="color:var(--text3); font-size:13px;">Your prompt quality score will appear here as you fill sections...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESIGN SAMPLES PAGE -->
+    <div class="page" id="page-design-samples">
+      <div class="page-header">
+        <div class="page-title">🎨 Design <span>Samples</span></div>
+        <div class="page-sub">Visual examples of every style, font, and animation so you can see and name them.</div>
+      </div>
+
+      <div class="section-title">Visual Styles (Hover to see names)</div>
+      <div class="sample-grid" style="margin-bottom:32px;">
+        <div class="sample-card">
+          <div class="sample-preview sample-glass"><div class="glass-element">Glass Card</div></div>
+          <div class="sample-label">Glassmorphism<div class="sample-sublabel">Blurred glass · Frosted effect</div></div>
+        </div>
+        <div class="sample-card">
+          <div class="sample-preview sample-neu"><div class="neu-element">Soft UI</div></div>
+          <div class="sample-label">Neumorphism<div class="sample-sublabel">Soft extruded · Inner shadows</div></div>
+        </div>
+        <div class="sample-card">
+          <div class="sample-preview sample-dark"><div class="dark-element">Dark Interface</div></div>
+          <div class="sample-label">Dark Mode UI<div class="sample-sublabel">Black/grey themed interface</div></div>
+        </div>
+        <div class="sample-card">
+          <div class="sample-preview sample-brutalist"><div class="brutalist-element">BRUTALIST</div></div>
+          <div class="sample-label">Brutalism<div class="sample-sublabel">Bold · Raw typography · No polish</div></div>
+        </div>
+        <div class="sample-card">
+          <div class="sample-preview sample-material"><div class="material-element">Material Button</div></div>
+          <div class="sample-label">Material Design<div class="sample-sublabel">Google-style · Clean elevation</div></div>
+        </div>
+        <div class="sample-card">
+          <div class="sample-preview sample-futuristic"><div class="futuristic-element">FUTURISTIC</div></div>
+          <div class="sample-label">Futuristic / Cyberpunk<div class="sample-sublabel">Neon glow · Tech aesthetic</div></div>
+        </div>
+      </div>
+
+      <div class="section-title">Font Personalities</div>
+      <div class="grid-3" style="margin-bottom:32px;">
+        <div class="font-sample">
+          <div class="font-display" style="font-family:'Syne',sans-serif; font-weight:800;">The Quick Brown Fox</div>
+          <div class="font-body-sample" style="font-family:'Syne',sans-serif;">Clean, modern, strong. Great for tech and SaaS dashboards.</div>
+          <div class="font-name">SYNE — Display / Heading</div>
+        </div>
+        <div class="font-sample">
+          <div class="font-display" style="font-family:'DM Sans',sans-serif; font-weight:400;">The Quick Brown Fox</div>
+          <div class="font-body-sample">Friendly, readable, neutral. Perfect for body text and UI.</div>
+          <div class="font-name">DM SANS — Body / UI</div>
+        </div>
+        <div class="font-sample">
+          <div class="font-display" style="font-family:'DM Mono',monospace; font-size:22px;">const hello = "world"</div>
+          <div class="font-body-sample" style="font-family:'DM Mono',monospace; font-size:12px;">For code, data, numbers, and techy labels.</div>
+          <div class="font-name">DM MONO — Code / Data</div>
+        </div>
+        <div class="font-sample">
+          <div class="font-display" style="font-family:Georgia,serif; font-weight:700; color:#c9a86c;">The Quick Brown Fox</div>
+          <div class="font-body-sample" style="font-family:Georgia,serif;">Elegant, classic, trustworthy. Great for editorial and premium brands.</div>
+          <div class="font-name">GEORGIA — Serif / Editorial</div>
+        </div>
+        <div class="font-sample">
+          <div class="font-display" style="font-family:'Syne',sans-serif; font-weight:800; font-size:34px; letter-spacing:-2px;">TIGHT KERNING</div>
+          <div class="font-body-sample">Large headline with negative letter-spacing. Modern & bold.</div>
+          <div class="font-name">TIGHT LETTER SPACING</div>
+        </div>
+        <div class="font-sample">
+          <div class="font-display" style="font-family:'DM Sans',sans-serif; font-weight:300; letter-spacing:6px; font-size:18px;">WIDE TRACKING</div>
+          <div class="font-body-sample">Luxury, premium, airy. Common in fashion and high-end brands.</div>
+          <div class="font-name">WIDE LETTER SPACING</div>
+        </div>
+      </div>
+
+      <div class="section-title">Animation Vocabulary (Hover each card)</div>
+      <div class="grid-4">
+        <div class="anim-sample">
+          <div class="anim-box anim-fade">👁️</div>
+          <div class="anim-name">Fade Effect</div>
+          <div class="anim-desc">opacity change on hover/load</div>
+        </div>
+        <div class="anim-sample">
+          <div class="anim-box anim-scale">🔍</div>
+          <div class="anim-name">Scale / Zoom</div>
+          <div class="anim-desc">transform: scale() — grows on hover</div>
+        </div>
+        <div class="anim-sample">
+          <div class="anim-box anim-rotate" style="border-radius:50%;">🌀</div>
+          <div class="anim-name">Rotate</div>
+          <div class="anim-desc">transform: rotate() — spins element</div>
+        </div>
+        <div class="anim-sample">
+          <div class="anim-box anim-slide">⬆️</div>
+          <div class="anim-name">Slide Up</div>
+          <div class="anim-desc">translateY() — lifts on hover</div>
+        </div>
+        <div class="anim-sample">
+          <div class="anim-box anim-glow">✨</div>
+          <div class="anim-name">Glow Effect</div>
+          <div class="anim-desc">box-shadow glow — neon feel</div>
+        </div>
+        <div class="anim-sample">
+          <div class="anim-box anim-bounce">🏀</div>
+          <div class="anim-name">Bounce</div>
+          <div class="anim-desc">keyframe animation — playful feel</div>
+        </div>
+        <div class="anim-sample">
+          <div class="anim-box" style="transition: background 0.3s; cursor:pointer;" onmouseenter="this.style.background='#f59e0b'" onmouseleave="this.style.background='var(--accent)'">🎨</div>
+          <div class="anim-name">Color Transition</div>
+          <div class="anim-desc">background color changes smoothly</div>
+        </div>
+        <div class="anim-sample">
+          <div class="anim-box" style="transition: border-radius 0.4s;" onmouseenter="this.style.borderRadius='50%'" onmouseleave="this.style.borderRadius='12px'">💫</div>
+          <div class="anim-name">Shape Morph</div>
+          <div class="anim-desc">border-radius transition</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI COACH PAGE -->
+    <div class="page" id="page-ai-coach">
+      <div class="page-header">
+        <div class="page-title">🤖 AI <span>Coach</span></div>
+        <div class="page-sub">Practice describing things in AI vocabulary. The coach will rate and improve your prompts live.</div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-title" style="margin-bottom:16px;">🔑 Your API Key</div>
+            <div style="display:flex; gap:8px; margin-bottom:8px;">
+              <input type="password" class="api-input" id="apiKey" placeholder="AIzaSyCP_0VbUN5msITQm3z7erOZAvqygdbFMZw">
+              <button class="btn-primary" onclick="saveKey()" style="white-space:nowrap;">Save Key</button>
+            </div>
+            <div style="font-size:12px; color:var(--text3);">🔒 Key is stored only in your browser session. Never shared.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:6px;">💬 Practice Prompt</div>
+            <div class="card-sub" style="margin-bottom:12px;">Describe what you want to build and I'll analyze your vocabulary usage</div>
+            <textarea class="prompt-input" rows="5" id="practicePrompt" placeholder="Try describing a website you want to build... Use the vocabulary you've learned!" style="margin-bottom:12px;"></textarea>
+            <div style="display:flex; gap:10px;">
+              <button class="btn-primary" onclick="analyzePrompt()">🧠 Analyze My Prompt</button>
+              <button class="btn-secondary" onclick="improvePrompt()">✨ Improve It For Me</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card-title" style="margin-bottom:12px;">🤖 Coach Feedback</div>
+          <div class="ai-response" id="aiResponse">Your AI Coach is ready. Write a prompt on the left and hit Analyze — I'll score your vocabulary usage, spot vague words, and show you how to make it 10x better.<br><br>💡 <strong>Try this exercise:</strong> Describe your dream SaaS product without using the words "nice", "cool", "good", or "amazing".</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS PAGE -->
+    <div class="page" id="page-progress">
+      <div class="page-header">
+        <div class="page-title">📊 My <span>Progress</span></div>
+        <div class="page-sub">Track your growth, streaks, and mastery over time.</div>
+      </div>
+
+      <div class="streak-card">
+        <div class="streak-fire">🔥</div>
+        <div>
+          <div class="streak-days">3</div>
+          <div class="streak-label">Day Streak — Keep going, Ankush!</div>
+          <div style="font-size:12px; color:var(--text3); margin-top:4px;">Best streak: 3 days</div>
+        </div>
+        <div style="margin-left:auto; text-align:right;">
+          <div style="font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:var(--accent2);">340 XP</div>
+          <div style="font-size:12px; color:var(--text2);">Total Experience Points</div>
+          <div style="font-size:11px; color:var(--text3); margin-top:4px;">660 XP to reach Level 3</div>
+        </div>
+      </div>
+
+      <!-- HEATMAP -->
+      <div class="card" style="margin-bottom:24px;">
+        <div class="card-title" style="margin-bottom:4px;">📅 Activity Heatmap</div>
+        <div class="card-sub" style="margin-bottom:16px;">Last 30 days of learning activity</div>
+        <div class="heatmap" id="heatmap"></div>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:11px; color:var(--text3);">
+          <span>Less</span>
+          <div style="width:12px;height:12px;border-radius:3px;background:var(--bg3);"></div>
+          <div style="width:12px;height:12px;border-radius:3px;background:rgba(99,102,241,0.2);"></div>
+          <div style="width:12px;height:12px;border-radius:3px;background:rgba(99,102,241,0.5);"></div>
+          <div style="width:12px;height:12px;border-radius:3px;background:var(--accent);"></div>
+          <span>More</span>
+        </div>
+      </div>
+
+      <!-- PHASE PROGRESS -->
+      <div class="section-title" style="margin-bottom:16px;">Phase Completion</div>
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-family:'Syne',sans-serif; font-weight:700;">Phase 1: Design Vocabulary</span>
+            <span style="color:var(--green); font-family:'DM Mono',monospace; font-size:13px;">80%</span>
+          </div>
+          <div class="phase-progress"><div class="phase-progress-fill" style="width:80%; background: linear-gradient(90deg, #10b981, #34d399);"></div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-family:'Syne',sans-serif; font-weight:700;">Phase 2: Layout & Animation</span>
+            <span style="color:var(--accent2); font-family:'DM Mono',monospace; font-size:13px;">20%</span>
+          </div>
+          <div class="phase-progress"><div class="phase-progress-fill" style="width:20%; background: linear-gradient(90deg, #6366f1, #818cf8);"></div></div>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS -->
+      <div class="section-title">Achievements</div>
+      <div class="achievement-grid">
+        <div class="achievement">
+          <div class="ach-icon">🚀</div>
+          <div class="ach-name">First Launch</div>
+          <div class="ach-desc">Completed your first lesson</div>
+        </div>
+        <div class="achievement">
+          <div class="ach-icon">🔥</div>
+          <div class="ach-name">On Fire</div>
+          <div class="ach-desc">3-day learning streak</div>
+        </div>
+        <div class="achievement">
+          <div class="ach-icon">📖</div>
+          <div class="ach-name">Word Smith</div>
+          <div class="ach-desc">Learned 20+ vocabulary terms</div>
+        </div>
+        <div class="achievement">
+          <div class="ach-icon">⚡</div>
+          <div class="ach-name">Prompt Master</div>
+          <div class="ach-desc">Built 10+ structured prompts</div>
+        </div>
+        <div class="achievement locked-ach">
+          <div class="ach-icon">🏆</div>
+          <div class="ach-name">Phase Complete</div>
+          <div class="ach-desc">Finish all 5 Phase 1 lessons</div>
+        </div>
+        <div class="achievement locked-ach">
+          <div class="ach-icon">🎯</div>
+          <div class="ach-name">Sharp Shooter</div>
+          <div class="ach-desc">7-day learning streak</div>
+        </div>
+        <div class="achievement locked-ach">
+          <div class="ach-icon">🧠</div>
+          <div class="ach-name">AI Whisperer</div>
+          <div class="ach-desc">Score 90+ on a prompt review</div>
+        </div>
+        <div class="achievement locked-ach">
+          <div class="ach-icon">👑</div>
+          <div class="ach-name">SaaS Architect</div>
+          <div class="ach-desc">Complete all 4 phases</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- LESSON MODAL -->
+<div class="modal-overlay" id="lessonModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Lesson Title</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="completeLesson()">✅ Mark Complete (+XP)</button>
+      <button class="btn-secondary" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA =====
+const vocabData = [
+  // DESIGN
+  { term: 'Glassmorphism', cat: 'design', def: 'A design style using frosted glass effect — blurred transparent backgrounds with subtle borders.', example: '"Use glassmorphism for the card components with 10px blur and 15% opacity white background"', ai_say: 'background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2)' },
+  { term: 'Neumorphism', cat: 'design', def: 'Soft UI design that creates elements that appear extruded from or pushed into the background using inner and outer shadows.', example: '"Use neumorphism for the card design with soft shadows"', ai_say: 'box-shadow: 6px 6px 12px #b8bec7, -6px -6px 12px #ffffff' },
+  { term: 'Brutalism', cat: 'design', def: 'Bold, raw, unconventional design with heavy borders, stark contrast, and exposed structure. Anti-polish aesthetic.', example: '"Build a brutalist landing page with bold black borders, raw typography, and no rounded corners"', ai_say: 'border: 3px solid #000; border-radius: 0; box-shadow: 5px 5px 0 #000' },
+  { term: 'Material Design', cat: 'design', def: 'Google\'s design system with elevation, shadows, ripple effects, and clean component structure.', example: '"Follow Material Design 3 guidelines with elevation shadows and ripple button effects"', ai_say: 'Use elevation layers, 4dp shadow, and ripple interactions on clickable elements' },
+  { term: 'Dark Mode UI', cat: 'design', def: 'A dark-themed interface using deep blacks/greys as backgrounds with light text and glowing accents.', example: '"Build a full dark mode interface with #0a0a0a background, #1a1a1a cards, and electric blue accents"', ai_say: '--bg: #0a0a0a; --card: #1a1a1a; --text: #e0e0e0; --accent: #3b82f6' },
+  { term: 'Minimalism', cat: 'design', def: 'Less is more. Clean white space, simple typography, and no unnecessary elements.', example: '"Design a minimalistic hero section with generous white space and a single CTA"', ai_say: 'Use max-width containers, ample padding, single accent color, clean sans-serif font' },
+  { term: 'Futuristic / Cyberpunk', cat: 'design', def: 'Neon glows, dark backgrounds, sharp typography, and high-tech aesthetic.', example: '"Build a futuristic UI with cyan neon glows, dark background, and sharp edges"', ai_say: 'box-shadow: 0 0 20px rgba(0,255,255,0.5); color: cyan; background: #000' },
+
+  // LAYOUT
+  { term: 'Hero Section', cat: 'layout', def: 'The large, full-width first section of a webpage — typically contains headline, subtitle, and CTA button.', example: '"Build a full-screen hero section with centered headline, gradient background, and two CTA buttons"', ai_say: 'Full-width section, min-height: 100vh, flex-center layout, prominent H1 and CTA' },
+  { term: '12-Column Grid', cat: 'layout', def: 'A layout system dividing the page into 12 equal columns — industry standard for responsive design.', example: '"Use a 12-column responsive grid with gutter spacing"', ai_say: 'display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px' },
+  { term: 'Card-Based Layout', cat: 'layout', def: 'Content organized into individual card components — each with its own border, padding, and shadow.', example: '"Use a card-based layout for the dashboard showing metrics in separate cards"', ai_say: 'Individual components with border-radius, box-shadow, and consistent padding' },
+  { term: 'Sidebar Navigation', cat: 'layout', def: 'A vertical navigation panel fixed on the left/right side of the screen — common in dashboards.', example: '"Add a fixed sidebar navigation 260px wide with menu items and icons"', ai_say: 'Fixed left sidebar: width 260px; height 100vh; overflow-y auto; padding 24px' },
+  { term: 'Sticky Header', cat: 'layout', def: 'A navigation bar that stays at the top of the screen as the user scrolls down.', example: '"Make the navbar sticky with a subtle blur backdrop on scroll"', ai_say: 'position: sticky; top: 0; backdrop-filter: blur(8px); z-index: 100' },
+  { term: 'Above the Fold', cat: 'layout', def: 'Content visible without scrolling — the first thing users see when the page loads.', example: '"Keep the CTA and value proposition above the fold"', ai_say: 'Ensure key content fits within viewport height without scrolling required' },
+  { term: 'Whitespace / Negative Space', cat: 'layout', def: 'Empty space between elements — critical for readability and premium feel.', example: '"Add generous whitespace between sections — at least 80px padding"', ai_say: 'padding: 80px 0; section gaps: 60-100px; generous margin between elements' },
+
+  // ANIMATION
+  { term: 'Micro-interactions', cat: 'animation', def: 'Small, subtle animations that respond to user actions — hover effects, button clicks, input focus.', example: '"Add micro-interactions to all buttons and form fields"', ai_say: 'button:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(x,x,x,0.3); }' },
+  { term: 'Ease-in-out', cat: 'animation', def: 'Animation timing that starts slow, speeds up in the middle, then slows down at the end. Feels natural.', example: '"All transitions should use 300ms ease-in-out"', ai_say: 'transition: all 0.3s ease-in-out' },
+  { term: 'Skeleton Loading', cat: 'animation', def: 'Animated placeholder blocks shown while content loads — grey pulsing shapes matching layout.', example: '"Add skeleton loading screens for the dashboard data"', ai_say: '@keyframes shimmer animation on placeholder divs matching content layout shape' },
+  { term: 'Parallax Scrolling', cat: 'animation', def: 'Background elements move at a different speed than foreground as user scrolls — creates depth.', example: '"Add subtle parallax scrolling to the hero background image"', ai_say: 'background-attachment: fixed OR JavaScript scroll-based translateY transform' },
+  { term: 'Fade-in Animation', cat: 'animation', def: 'Elements appear by transitioning from opacity 0 to 1 — smooth entrance effect.', example: '"Add fade-in animations to sections as they enter the viewport"', ai_say: '@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }' },
+  { term: 'Staggered Animation', cat: 'animation', def: 'Multiple elements animate in sequence with a small delay between each — creates elegant cascade effect.', example: '"Add staggered fade-in animations to the feature cards with 100ms delay between each"', ai_say: 'animation-delay: calc(var(--i) * 100ms) on each child element' },
+
+  // TECH
+  { term: 'Frontend', cat: 'tech', def: 'Everything the user sees and interacts with — the visual layer built with HTML, CSS, JavaScript, and frameworks like React.', example: '"Build the frontend using Next.js with Tailwind CSS"', ai_say: 'React + Next.js for the UI layer, Tailwind CSS for styling' },
+  { term: 'Backend', cat: 'tech', def: 'The server-side logic that handles data, authentication, and business rules — invisible to users.', example: '"Build the backend API using Node.js and Express"', ai_say: 'Node.js + Express REST API with PostgreSQL database' },
+  { term: 'RESTful API', cat: 'tech', def: 'A standard way for frontend and backend to communicate using HTTP methods (GET, POST, PUT, DELETE).', example: '"Build a RESTful API for the user management features"', ai_say: 'HTTP endpoints: GET /users, POST /users, PUT /users/:id, DELETE /users/:id' },
+  { term: 'Tech Stack', cat: 'tech', def: 'The combination of technologies used to build a product — frontend + backend + database + deployment.', example: '"Suggest the best tech stack for a scalable SaaS platform"', ai_say: 'e.g. Next.js + Node.js + PostgreSQL + Vercel deployment' },
+  { term: 'Responsive Design', cat: 'tech', def: 'A website that adapts its layout for different screen sizes — desktop, tablet, mobile.', example: '"Make the entire app fully responsive with mobile-first design"', ai_say: 'CSS media queries: @media (max-width: 768px) { ... } with fluid grid system' },
+  { term: 'Vercel / Deployment', cat: 'tech', def: 'Putting your application live on the internet so users can access it. Vercel is popular for Next.js apps.', example: '"Deploy the frontend to Vercel and the backend to Railway"', ai_say: 'CI/CD pipeline: push to GitHub → auto-deploy to Vercel' },
+
+  // SAAS
+  { term: 'Authentication (Auth)', cat: 'saas', def: 'The system that verifies who users are — login, signup, forgot password, OAuth (Google/GitHub login).', example: '"Add full authentication with email/password and Google OAuth"', ai_say: 'JWT tokens + bcrypt password hashing + OAuth2.0 integration' },
+  { term: 'Role-Based Access Control', cat: 'saas', def: 'Different users get different permissions — Admin can do everything, User can only see their own data.', example: '"Add RBAC with Admin, Manager, and User roles"', ai_say: 'User roles table + middleware to check permissions on each route' },
+  { term: 'Multi-Tenant Architecture', cat: 'saas', def: 'One application that serves multiple separate organizations — each with their own isolated data.', example: '"Build a multi-tenant SaaS where each company has their own workspace"', ai_say: 'Tenant isolation via organization_id on all database tables + subdomain routing' },
+  { term: 'Webhook', cat: 'saas', def: 'Automatic notifications sent from one service to another when something happens — like payment confirmation.', example: '"Set up Stripe webhooks for payment success and failure events"', ai_say: 'POST endpoint that receives Stripe events and updates database accordingly' },
+  { term: 'Dashboard', cat: 'saas', def: 'The main overview page showing key metrics, charts, and quick actions for users after login.', example: '"Build a dashboard with KPI cards, a line chart, and a recent activity feed"', ai_say: 'Grid layout with stat cards, Recharts/ChartJS chart components, and data tables' },
+  { term: 'Subscription Model', cat: 'saas', def: 'Users pay a recurring fee (monthly/yearly) to access the product — common SaaS billing pattern.', example: '"Implement a subscription system with Free, Pro, and Enterprise tiers using Stripe"', ai_say: 'Stripe Subscriptions + plan limits per tier + billing portal integration' },
+];
+
+const lessonContent = {
+  'visual-styles': {
+    title: '🎨 Lesson 1: Visual Style Names',
+    body: `<p>When you tell an AI to "make it look nice" — it has no idea what that means. But when you say <span class="good">"glassmorphism with frosted glass cards"</span> — it knows exactly what to build.</p>
+    <h3>The 6 Styles You Must Know</h3>
+    <p><strong>1. Glassmorphism</strong> — Blurred transparent backgrounds, frosted glass feel. Used by Apple, Stripe.</p>
+    <p><strong>2. Neumorphism</strong> — Soft extruded elements with inner/outer shadows. Feels tactile.</p>
+    <p><strong>3. Minimalism</strong> — Clean, white space, single accent color. Simple. Powerful.</p>
+    <p><strong>4. Dark Mode UI</strong> — Deep backgrounds, glowing accents. Favored by developer tools.</p>
+    <p><strong>5. Brutalism</strong> — Raw, bold, thick borders. Trendy in creative agencies.</p>
+    <p><strong>6. Futuristic</strong> — Neon, glowing, cyberpunk. Great for tech/AI products.</p>
+    <h3>❌ Bad vs ✅ Good</h3>
+    <div class="code-block"><span class="bad">❌ "Make it look modern and cool"</span>
+
+<span class="good">✅ "Build a dark mode UI with glassmorphism card components, subtle indigo glow accents, and soft shadows"</span></div>
+    <h3>Your Exercise</h3>
+    <p>Go to the Design Samples page and identify which style matches what you imagined for your own product. Then write one sentence describing it using the style name.</p>`
+  },
+  'typography': {
+    title: '🔤 Lesson 2: Typography Vocabulary',
+    body: `<p>Fonts change everything. The same word in two different fonts creates completely different feelings. Here's how to describe fonts to AI precisely.</p>
+    <h3>Font Categories</h3>
+    <p><strong>Sans-serif</strong> — Clean, modern (DM Sans, Poppins, Inter). Use for tech & SaaS.</p>
+    <p><strong>Serif</strong> — Classic, trustworthy (Georgia, Playfair). Use for editorial & premium.</p>
+    <p><strong>Monospace</strong> — Code-like feel (DM Mono, JetBrains). Use for data & developer tools.</p>
+    <p><strong>Display font</strong> — Decorative, expressive. Use only for big headlines.</p>
+    <h3>Typography Terms</h3>
+    <p><strong>Font hierarchy</strong> — H1 big, H2 medium, body small. Visual size order.</p>
+    <p><strong>Letter spacing / Kerning</strong> — Space between letters. Tight = modern. Wide = luxury.</p>
+    <p><strong>Line height / Leading</strong> — Space between lines. More space = easier to read.</p>
+    <p><strong>Font weight</strong> — 300 (light), 400 (regular), 600 (semibold), 700 (bold), 800 (extrabold).</p>
+    <h3>✅ How to Tell AI</h3>
+    <div class="code-block"><span class="good">✅ "Use Syne for headings at font-weight 800, DM Sans for body text at 400, with tight letter-spacing on H1 (-1px) and generous line-height on paragraphs (1.7)"</span></div>`
+  },
+  'look-and-feel': {
+    title: '🎯 Lesson 5: Describing Look & Feel',
+    body: `<p>This is where everything comes together. Look & feel is the overall emotional experience of a design. Here's the master formula:</p>
+    <h3>The Look & Feel Formula</h3>
+    <div class="code-block">Style + Color Mood + Typography + Spacing + Quality Level</div>
+    <h3>Examples</h3>
+    <div class="code-block"><span class="good">✅ "Build with a modern dark SaaS aesthetic — deep #080b12 background, indigo accent color, Syne bold headings, card-based layout with glassmorphism elements, soft glow shadows, and enterprise-grade production quality UI"</span></div>
+    <div class="code-block"><span class="good">✅ "Clean minimalistic white interface — maximum whitespace, single blue accent, large hero typography, card layout with subtle grey borders, no unnecessary decorations, pixel-perfect spacing"</span></div>
+    <h3>Quality Level Words</h3>
+    <p>These tell AI the standard of output you expect:</p>
+    <p>• <strong>Production-ready</strong> — No half-finished components</p>
+    <p>• <strong>Enterprise-grade UI</strong> — Professional, scalable</p>
+    <p>• <strong>Pixel-perfect</strong> — Every detail precisely placed</p>
+    <p>• <strong>Accessibility compliant</strong> — Works for everyone</p>`
+  },
+  'grid-layout': {
+    title: '📐 Lesson 1: Grid & Layout Vocabulary',
+    body: `<p>Layout is the skeleton of your design. Without the right words, AI will guess — and usually guess wrong. Let's fix that.</p>
+    <h3>Essential Layout Terms</h3>
+    <p><strong>Hero section</strong> — The large first section users see. Full width, prominent headline + CTA.</p>
+    <p><strong>12-column grid</strong> — Industry standard. Divide page into 12 equal columns. Elements span multiple columns.</p>
+    <p><strong>Card-based layout</strong> — Content in individual card components. Perfect for dashboards.</p>
+    <p><strong>Sidebar navigation</strong> — Vertical nav on the left side. Fixed. 240-280px wide. Common in apps.</p>
+    <p><strong>Sticky header</strong> — Navbar that stays at top while scrolling.</p>
+    <p><strong>Full-width section</strong> — Spans edge to edge of the screen. Used for CTAs and feature showcases.</p>
+    <p><strong>Container</strong> — A max-width wrapper (1200px or 1400px) that keeps content centered.</p>
+    <h3>✅ How to describe layout to AI</h3>
+    <div class="code-block"><span class="good">✅ "Build with a fixed sidebar navigation 260px wide on the left. Main content area uses a 12-column grid with card-based layout. Sticky top header with logo and user avatar. Full-width hero section on the landing page with centered text and two CTA buttons."</span></div>
+    <h3>Exercise</h3>
+    <p>Look at your favorite website or app. Can you name each section's layout type using these words?</p>`
+  },
+};
+
+// ===== NAV =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(item => {
+    if (item.getAttribute('onclick') && item.getAttribute('onclick').includes(id)) {
+      item.classList.add('active');
+    }
+  });
+  if (id === 'vocabulary') renderVocab();
+  if (id === 'progress') renderHeatmap();
+}
+
+// ===== VOCABULARY =====
+let currentFilter = 'all';
+let currentSearch = '';
+
+function renderVocab() {
+  const grid = document.getElementById('vocabGrid');
+  const filtered = vocabData.filter(v => {
+    const matchCat = currentFilter === 'all' || v.cat === currentFilter;
+    const matchSearch = v.term.toLowerCase().includes(currentSearch.toLowerCase()) || v.def.toLowerCase().includes(currentSearch.toLowerCase());
+    return matchCat && matchSearch;
+  });
+  grid.innerHTML = filtered.map(v => `
+    <div class="vocab-card" onclick="expandVocab(this)">
+      <div class="vocab-category cat-${v.cat}">${catLabel(v.cat)}</div>
+      <div class="vocab-term">${v.term}</div>
+      <div class="vocab-def">${v.def}</div>
+      <div class="vocab-example">💬 Say to AI:\n"${v.example}"\n\n🖥️ AI writes:\n${v.ai_say}</div>
+      <div class="vocab-actions">
+        <button class="vocab-btn" onclick="event.stopPropagation(); saveVocab(this, '${v.term}')">📌 Save</button>
+        <button class="vocab-btn" onclick="event.stopPropagation(); copyVocabExample('${v.term}')">📋 Copy phrase</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function catLabel(cat) {
+  const labels = { design: '🎨 Design Style', layout: '📐 Layout', animation: '✨ Animation', tech: '🏗️ Tech Stack', saas: '🧩 SaaS' };
+  return labels[cat] || cat;
+}
+
+function expandVocab(el) { el.classList.toggle('expanded'); }
+function filterVocab(val) { currentSearch = val; renderVocab(); }
+function setFilter(cat, el) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderVocab();
+}
+function saveVocab(btn, term) {
+  btn.classList.toggle('saved');
+  btn.textContent = btn.classList.contains('saved') ? '✅ Saved' : '📌 Save';
+  showToast(btn.classList.contains('saved') ? `"${term}" saved to your list!` : `Removed from saved`);
+}
+function copyVocabExample(term) {
+  const v = vocabData.find(x => x.term === term);
+  if (v) { navigator.clipboard.writeText(v.example); showToast('Phrase copied!'); }
+}
+
+// ===== PROMPT BUILDER =====
+function toggleTag(el) { el.classList.toggle('selected'); buildPrompt(); }
+
+function buildPrompt() {
+  const goal = document.getElementById('pb-goal').value;
+  const audience = document.getElementById('pb-audience').value;
+  const styles = [...document.querySelectorAll('#pb-styles .selected')].map(t => t.textContent);
+  const layouts = [...document.querySelectorAll('#pb-layout .selected')].map(t => t.textContent);
+  const anims = [...document.querySelectorAll('.page.active .tag-selector:nth-of-type(3) .selected')].map(t => t.textContent);
+  const features = [...document.querySelectorAll('.page.active .tag-selector:nth-of-type(4) .selected')].map(t => t.textContent);
+  const quality = [...document.querySelectorAll('#pb-quality .selected')].map(t => t.textContent);
+  const allSelected = [...document.querySelectorAll('#page-prompt-builder .tag.selected')];
+  const allStyles = allSelected.filter(t => t.closest('#pb-styles')).map(t=>t.textContent);
+  const allLayouts = allSelected.filter(t => t.closest('#pb-layout')).map(t=>t.textContent);
+  const allAnims = allSelected.filter(t => !t.closest('#pb-styles') && !t.closest('#pb-layout') && !t.closest('#pb-quality')).map(t=>t.textContent).slice(0,7);
+  const allFeatures = allSelected.filter(t => !t.closest('#pb-styles') && !t.closest('#pb-layout') && !t.closest('#pb-quality')).map(t=>t.textContent).slice(7);
+  const allQuality = allSelected.filter(t => t.closest('#pb-quality')).map(t=>t.textContent);
+
+  if (!goal && allSelected.length === 0) {
+    document.getElementById('promptText').innerHTML = '<span style="color:var(--text3)">Fill in the sections on the left to generate your structured AI prompt...</span>';
+    updateScore(0);
+    return;
+  }
+
+  let score = 0;
+  let prompt = `Act as a senior full-stack developer and UI/UX designer.\n\n`;
+  if (goal) { prompt += `🎯 GOAL:\n${goal}\n\n`; score += 20; }
+  if (audience) { prompt += `👥 TARGET AUDIENCE:\n${audience}\n\n`; score += 15; }
+  if (allStyles.length > 0) { prompt += `🎨 DESIGN STYLE:\n${allStyles.join('\n')}\n\n`; score += 20; }
+  if (allLayouts.length > 0) { prompt += `📐 LAYOUT:\n${allLayouts.join('\n')}\n\n`; score += 15; }
+  const filteredAnims = allSelected.filter(t => {
+    const parentSelector = t.closest('.tag-selector');
+    return parentSelector && parentSelector.previousElementSibling && parentSelector.previousElementSibling.textContent.includes('Animation');
+  }).map(t=>t.textContent);
+  if (filteredAnims.length > 0) { prompt += `✨ ANIMATIONS:\n${filteredAnims.join('\n')}\n\n`; score += 10; }
+  const filteredFeatures = allSelected.filter(t => {
+    const parentSelector = t.closest('.tag-selector');
+    return parentSelector && parentSelector.previousElementSibling && parentSelector.previousElementSibling.textContent.includes('Features');
+  }).map(t=>t.textContent);
+  if (filteredFeatures.length > 0) { prompt += `🧩 FEATURES:\n${filteredFeatures.join('\n')}\n\n`; score += 15; }
+  if (allQuality.length > 0) { prompt += `⚙️ QUALITY STANDARD:\n${allQuality.join('\n')}\n\n`; score += 5; }
+  prompt += `📦 OUTPUT FORMAT:\nProvide complete code with folder structure, component code, and explanation of key decisions.`;
+
+  document.getElementById('promptText').textContent = prompt;
+  updateScore(Math.min(score, 100));
+}
+
+function updateScore(score) {
+  const scoreEl = document.getElementById('promptScore');
+  let color = score < 40 ? 'var(--red)' : score < 70 ? 'var(--gold)' : 'var(--green)';
+  let label = score < 40 ? 'Weak — Add more sections' : score < 70 ? 'Good — Keep adding details' : 'Excellent — AI will understand this perfectly!';
+  scoreEl.innerHTML = `<div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;"><span style="font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:${color}">${score}/100</span><span style="color:${color}; font-size:14px;">${label}</span></div><div style="height:6px; background:var(--bg3); border-radius:10px; overflow:hidden;"><div style="width:${score}%; height:100%; background:${color}; border-radius:10px; transition:width 0.5s ease;"></div></div>`;
+}
+
+function copyPrompt() {
+  const text = document.getElementById('promptText').textContent;
+  navigator.clipboard.writeText(text);
+  showToast('Prompt copied to clipboard! 📋');
+}
+
+function clearBuilder() {
+  document.getElementById('pb-goal').value = '';
+  document.getElementById('pb-audience').value = '';
+  document.querySelectorAll('#page-prompt-builder .tag.selected').forEach(t => t.classList.remove('selected'));
+  document.getElementById('promptText').innerHTML = '<span style="color:var(--text3)">Fill in the sections on the left to generate your structured AI prompt...</span>';
+  updateScore(0);
+}
+
+// ===== LESSONS =====
+function switchLessonTab(btn, tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#phase1-lessons, #phase2-lessons, #phase3-lessons, #phase4-lessons').forEach(t => t.style.display = 'none');
+  document.getElementById(tabId).style.display = 'block';
+}
+
+function openLesson(id) {
+  const lesson = lessonContent[id];
+  if (!lesson) { showToast('Lesson content loading...'); return; }
+  document.getElementById('modalTitle').textContent = lesson.title;
+  document.getElementById('modalBody').innerHTML = lesson.body;
+  document.getElementById('lessonModal').classList.add('show');
+}
+
+function closeModal() { document.getElementById('lessonModal').classList.remove('show'); }
+
+function completeLesson() {
+  closeModal();
+  showToast('🎉 Lesson complete! +35 XP earned!');
+  document.getElementById('xpFill').style.width = '44%';
+}
+
+// ===== AI COACH =====
+let savedKey = '';
+function saveKey() {
+  savedKey = document.getElementById('apiKey').value;
+  if (savedKey) showToast('API key saved for this session! 🔐');
+}
+
+async function analyzePrompt() {
+  const prompt = document.getElementById('practicePrompt').value;
+  if (!prompt) { showToast('Write a prompt first!'); return; }
+  const responseEl = document.getElementById('aiResponse');
+
+  if (!savedKey) {
+    responseEl.innerHTML = `<strong style="color:var(--gold)">⚠️ No API Key Set</strong>\n\nTo use the AI Coach, add your Gemini or OpenAI API key above.\n\nIn the meantime, here's a manual analysis:\n\n📋 Your prompt length: ${prompt.length} characters\n\n🔍 Things to check:\n• Did you mention a visual style? (glassmorphism, dark mode, minimalism...)\n• Did you describe the layout? (sidebar, grid, cards...)\n• Did you specify animations? (micro-interactions, transitions...)\n• Did you list features? (auth, dashboard, charts...)\n• Did you mention quality level? (production-ready, enterprise-grade...)\n\nScore yourself 20 points for each category covered!`;
+    return;
+  }
+
+  responseEl.innerHTML = '<div class="loading-dots"><span>●</span><span>●</span><span>●</span></div>';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `You are an AI prompt coach helping a non-technical person named Ankush learn to communicate with AI using design and tech vocabulary. Analyze this prompt he wrote:\n\n"${prompt}"\n\nGive him:\n1. A score out of 100 for vocabulary richness\n2. Which vocabulary categories he used well\n3. Which he missed (design style, layout, animation, features, tech stack)\n4. 3 specific improvements with examples\n5. A rewritten version of his prompt using proper vocabulary\n\nBe encouraging, specific, and practical. Use emojis. Keep it under 400 words.`
+        }]
+      })
+    });
+    const data = await res.json();
+    responseEl.textContent = data.content[0].text;
+  } catch(e) {
+    responseEl.textContent = 'Error connecting to AI. Check your API key and try again.';
+  }
+}
+
+async function improvePrompt() {
+  const prompt = document.getElementById('practicePrompt').value;
+  if (!prompt) { showToast('Write a prompt first!'); return; }
+  const responseEl = document.getElementById('aiResponse');
+
+  if (!savedKey) {
+    responseEl.innerHTML = `<strong style="color:var(--gold)">⚠️ Add your API key to use this feature</strong>\n\nYour original: "${prompt}"\n\nA better version might look like:\n\n"Act as a senior full-stack developer and UI/UX designer. Build a [what you described] with a modern dark mode UI, glassmorphism card components, sidebar navigation with 12-column responsive grid, smooth 300ms ease-in-out transitions on all interactive elements, micro-interactions on hover, and enterprise-grade production quality. Use Next.js frontend with Node.js backend. Include authentication, dashboard, and analytics features."`;
+    return;
+  }
+
+  responseEl.innerHTML = '<div class="loading-dots"><span>●</span><span>●</span><span>●</span></div>';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `Improve this AI prompt by adding proper design vocabulary, layout terms, animation words, tech stack, and quality level descriptors:\n\n"${prompt}"\n\nReturn ONLY the improved prompt, nothing else. Make it comprehensive and structured with emojis for sections.`
+        }]
+      })
+    });
+    const data = await res.json();
+    document.getElementById('practicePrompt').value = data.content[0].text;
+    responseEl.textContent = '✅ Your prompt has been upgraded! Check the input box above. Notice all the vocabulary added — that\'s what makes AI build exactly what you imagine.';
+  } catch(e) {
+    responseEl.textContent = 'Error. Check your API key.';
+  }
+}
+
+// ===== HEATMAP =====
+function renderHeatmap() {
+  const hm = document.getElementById('heatmap');
+  const pattern = [0,0,1,1,2,0,0,1,3,4,2,1,0,0,1,2,3,4,3,2,1,0,0,1,2,3,4,3,2,2];
+  hm.innerHTML = pattern.map(l => `<div class="heat-cell ${l > 0 ? 'l'+l : ''}"></div>`).join('');
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => { document.getElementById('xpFill').style.width = '34%'; }, 300);
+});
+</script>
+</body>
+</html>
